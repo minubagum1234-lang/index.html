@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>Class 10 English — Quest Mode</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d35;--panel2:#1c2845;--text:#f4f7ff;--muted:#a8b4d4;--cyan:#53e0df;--purple:#a78bfa;--gold:#ffd166;--green:#65e6a5;--red:#ff758f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#26315b 0,transparent 35%),linear-gradient(145deg,#0b1020,#11152a 65%,#17112e);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.08em;font-size:13px;color:var(--cyan)}h1{font-size:clamp(27px,6vw,42px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);margin:0 0 20px}.pill{border:1px solid #36466e;background:#182341;padding:7px 12px;border-radius:999px;color:var(--gold);font-size:13px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat,.card{background:linear-gradient(145deg,#192442,#121a30);border:1px solid #2b3b62;border-radius:18px;padding:15px;box-shadow:0 12px 30px #0003}.stat b{display:block;font-size:24px;color:var(--cyan)}.stat span{font-size:12px;color:var(--muted)}
+.section-title{font-size:18px;margin:24px 0 10px}.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mode{cursor:pointer;text-align:left;color:var(--text);background:linear-gradient(135deg,#202d50,#171d38);border:1px solid #3a4a78;border-radius:16px;padding:17px;transition:.2s}.mode:hover{transform:translateY(-2px);border-color:var(--cyan)}.mode strong{display:block;font-size:17px}.mode small{color:var(--muted)}button{font:inherit}.primary{border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(90deg,#5ce1e6,#a78bfa);color:#101426;font-weight:900;cursor:pointer}.secondary{border:1px solid #43547e;border-radius:12px;padding:10px 14px;background:#1b2745;color:var(--text);cursor:pointer}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}.progress{height:8px;background:#293654;border-radius:99px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0%}
+.question{font-size:21px;font-weight:750;margin:18px 0}.meta{color:var(--muted);font-size:13px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;border:1px solid #3b4b73;border-radius:13px;padding:13px;background:#1a2541;color:var(--text);cursor:pointer}.answer:hover:not(:disabled){border-color:var(--cyan);background:#223154}.answer.correct{border-color:var(--green);background:#123b35}.answer.wrong{border-color:var(--red);background:#482238}.feedback{padding:13px;border-radius:12px;margin-top:13px;background:#202d4d;color:#dce6ff}.feedback.good{border:1px solid #399b78}.feedback.bad{border:1px solid #b84d6c}.small{font-size:13px;color:var(--muted)}.chapter{color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+input,select,textarea{background:#111a30;color:var(--text);border:1px solid #405078;border-radius:10px;padding:10px;font:inherit;max-width:100%}textarea{width:100%;min-height:170px}.footer{margin-top:30px;color:#8492b8;font-size:12px;text-align:center}
+@media(max-width:520px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:11px}.stat b{font-size:20px}.modes{grid-template-columns:1fr}.question{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">⚡ QUEST MODE · CLASS 10</div><div class="pill">🏆 ENGLISH ARENA</div></div>
+ <div class="card" style="margin:14px 0 18px;text-align:center;border-color:#6d62b5;background:linear-gradient(120deg,#202b50,#241b45)">
+  <div style="font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:900">PRESENTED BY</div>
+  <div style="font-size:21px;font-weight:950;margin-top:3px">FOUNDER · RAJ AHMED</div>
+  <div style="font-size:14px;color:var(--cyan);font-weight:800;margin-top:5px">UPPER BOSS TEACHER · JATIN KUMAR BURUAH</div>
+  <div style="font-size:13px;color:var(--muted);font-weight:750;margin-top:5px">🏫 MILAN HIGH SCHOOL, ARIKUCHI</div>
+ </div>
+ <h1>Level up your <span style="color:var(--cyan)">English.</span></h1>
+ <p class="sub">Daily practice • XP points • Streaks • School challenge</p>
+ <div class="stats">
+  <div class="stat"><b id="xp">0</b><span>⚡ TOTAL XP</span></div>
+  <div class="stat"><b id="done">0</b><span>✅ QUESTIONS</span></div>
+  <div class="stat"><b id="streak">0</b><span>🔥 DAY STREAK</span></div>
+ </div>
+ <section id="home">
+  <div class="section-title">Choose your mission</div>
+  <div class="modes">
+   <button class="mode" onclick="start('daily')"><strong>🎯 Daily 10</strong><small>10 mixed questions · Build your streak</small></button>
+   <button class="mode" onclick="start('practice')"><strong>📚 Practice</strong><small>Choose a chapter and practise</small></button>
+   <button class="mode" onclick="start('speed')"><strong>⏱️ Speed Run</strong><small>Beat the clock · 60 seconds</small></button>
+   <button class="mode" onclick="start('exam')"><strong>🧠 Exam Challenge</strong><small>20 questions · Test your accuracy</small></button>
+  </div>
+  <div class="section-title">Your rank</div>
+  <div class="card"><div class="row" style="justify-content:space-between"><b id="rank">🌱 Rookie Reader</b><span class="small" id="nextRank">100 XP to next rank</span></div><div class="progress"><i id="rankbar"></i></div><p class="small">Earn 10 XP for every correct answer. Your progress is saved on this device.</p></div>
+  <div class="section-title">Question bank</div>
+  <div class="card"><p class="small">This starter app contains sample English questions. Add your textbook's chapter-wise MCQs below, or share the textbook PDF with ChatGPT to build a syllabus-matched question bank.</p>
+   <label class="small" for="bank">Paste additional questions as JSON (format shown below):</label>
+   <textarea id="bank" spellcheck="false" placeholder='[{"chapter":"Tea from Assam","q":"Who is the narrator travelling with?","options":["Rajvir","Pranjol","A teacher","A shopkeeper"],"answer":1,"explain":"Rajvir is travelling with his friend Pranjol."}]'></textarea>
+   <div class="row" style="margin-top:9px"><button class="primary" onclick="importBank()">＋ Add questions</button><button class="secondary" onclick="document.getElementById('bank').value=example">Show format</button></div>
+   <p id="importMsg" class="small" aria-live="polite"></p>
+  </div>
+ </section>
+ <section id="quiz" class="hidden">
+  <div class="row" style="justify-content:space-between"><span class="chapter" id="modeName">MISSION</span><span class="pill" id="timer">Question 1/10</span></div>
+  <div class="progress"><i id="qbar"></i></div>
+  <div class="meta" id="qchapter"></div><div class="question" id="qtext"></div>
+  <div class="answers" id="answers"></div><div id="feedback" class="hidden feedback"></div>
+  <div class="row" style="justify-content:space-between;margin-top:17px"><button class="secondary" onclick="quit()">← Exit</button><button class="primary" id="next" onclick="advance()" disabled>Next question →</button></div>
+ </section>
+ <section id="result" class="hidden">
+  <div class="card" style="text-align:center;padding:25px"><div style="font-size:42px">🏆</div><div class="chapter">MISSION COMPLETE</div><h2 id="resultTitle">Great work!</h2><div style="font-size:38px;font-weight:900;color:var(--cyan)" id="score">0/10</div><p id="resultText" class="small"></p><div class="row" style="justify-content:center"><button class="primary" onclick="goHome()">Back to home</button><button class="secondary" onclick="start('daily')">Play again</button></div></div>
+ </section>
+ <div class="footer">Made for Class 10 learners · Your scores stay in this browser · No account required</div>
+</div>
+<script>
+const starter=[
+{chapter:"Tea from Assam",q:"Who is Rajvir travelling with to Assam?",options:["His teacher","Pranjol","His brother","A shopkeeper"],answer:1,explain:"Rajvir is travelling with his friend Pranjol, whose father manages a tea garden."},
+{chapter:"Tea from Assam",q:"What could Rajvir see on both sides of the train?",options:["Snow-covered mountains","Tea bushes","Desert dunes","Rice warehouses"],answer:1,explain:"He saw neatly pruned tea bushes spread across the landscape."},
+{chapter:"Tea from Assam",q:"What is Pranjol's father's occupation?",options:["Tea garden manager","Doctor","Railway officer","Teacher"],answer:0,explain:"Pranjol's father is the manager of a tea garden in Assam."},
+{chapter:"Tea from Assam",q:"According to the legend, who discovered tea in China?",options:["A Buddhist monk","A Chinese emperor","A tea merchant","A farmer"],answer:1,explain:"The story tells of a Chinese emperor who discovered tea when leaves fell into boiling water."},
+{chapter:"Tea from Assam",q:"Which Indian state is especially famous for its tea gardens in this chapter?",options:["Punjab","Assam","Gujarat","Kerala"],answer:1,explain:"The chapter describes the tea gardens of Assam."},
+{chapter:"Grammar · Tenses",q:"Choose the correct sentence.",options:["She go to school every day.","She goes to school every day.","She going to school every day.","She gone to school every day."],answer:1,explain:"With a singular third-person subject in the simple present, use the verb + s/es."},
+{chapter:"Grammar · Articles",q:"Choose the correct article: He is ___ honest man.",options:["a","an","the","no article"],answer:1,explain:"Use 'an' before a vowel sound. 'Honest' begins with a vowel sound because h is silent."},
+{chapter:"Grammar · Voice",q:"Choose the passive voice: 'The boy kicked the ball.'",options:["The ball kicked the boy.","The ball was kicked by the boy.","The boy was kicked by the ball.","The ball is kicking the boy."],answer:1,explain:"Simple past active changes to was/were + past participle in passive voice."},
+{chapter:"Grammar · Prepositions",q:"She is good ___ mathematics.",options:["in","at","on","for"],answer:1,explain:"The standard expression is 'good at' a subject or activity."},
+{chapter:"Grammar · Reported Speech",q:"He said, 'I am tired.' Choose the correct reported speech.",options:["He said that I am tired.","He said that he was tired.","He says he tired.","He said that he is tiring."],answer:1,explain:"In reported speech, present 'am' usually backshifts to 'was' when the reporting verb is past."},
+{chapter:"Reading Skills",q:"What is the main purpose of a summary?",options:["To add new ideas","To present the main points briefly","To copy every sentence","To give only personal opinions"],answer:1,explain:"A summary briefly presents the central ideas without unnecessary details."},
+{chapter:"Vocabulary",q:"Choose the synonym of 'enormous'.",options:["Tiny","Huge","Weak","Narrow"],answer:1,explain:"'Enormous' means very large or huge."},
+{chapter:"Grammar · Modals",q:"You ___ obey the traffic rules.",options:["might","must","would","could"],answer:1,explain:"'Must' expresses strong obligation."},
+{chapter:"Grammar · Subject-verb agreement",q:"Neither of the boys ___ present.",options:["are","were","is","have"],answer:2,explain:"'Neither' is treated as singular in this sentence, so use 'is'."},
+{chapter:"Vocabulary",q:"Choose the antonym of 'ancient'.",options:["Old","Historic","Modern","Traditional"],answer:2,explain:"'Modern' is the opposite of 'ancient'."},
+{chapter:"Grammar · Conjunctions",q:"I was tired, ___ I finished my homework.",options:["but","because","or","unless"],answer:0,explain:"'But' connects two contrasting ideas."},
+{chapter:"Grammar · Determiners",q:"There isn't ___ milk left in the jug.",options:["many","few","much","several"],answer:2,explain:"'Milk' is uncountable, so 'much' is appropriate."},
+{chapter:"Grammar · Question tags",q:"You are coming, ___?",options:["are you","aren't you","don't you","won't you"],answer:1,explain:"A positive statement normally takes a negative question tag."},
+{chapter:"Grammar · Adverbs",q:"Choose the adverb: 'The tortoise walked slowly.'",options:["tortoise","walked","slowly","the"],answer:2,explain:"'Slowly' describes how the tortoise walked."},
+{chapter:"Grammar · Conditionals",q:"If it rains, we ___ stay at home.",options:["will","would have","had","have"],answer:0,explain:"The first conditional uses if + present simple, will + base verb."}
+];
+let bank=[...starter], session=[],idx=0,score=0,answered=false,mode='daily',seconds=60,tick=null;
+const example='[\\n  {"chapter":"Tea from Assam","q":"Your question here?","options":["Option A","Option B","Option C","Option D"],"answer":1,"explain":"Why option B is correct."}\\n]';
+const $=id=>document.getElementById(id);
+function load(){try{let s=JSON.parse(localStorage.getItem('questStats')||'{}');$('xp').textContent=s.xp||0;$('done').textContent=s.done||0;$('streak').textContent=s.streak||0;let xp=s.xp||0;let ranks=[["🌱 Rookie Reader",0],["📘 Page Explorer",100],["⚔️ Word Warrior",300],["👑 English Champion",600],["🔥 Legend",1000]];let r=ranks.slice().reverse().find(x=>xp>=x[1])||ranks[0];let next=ranks.find(x=>x[1]>xp);$('rank').textContent=r[0];$('nextRank').textContent=next?(next[1]-xp)+" XP to "+next[0]:"Maximum rank reached";$('rankbar').style.width=next?Math.min(100,(xp-r[1])/(next[1]-r[1])*100)+'%':'100%'}catch(e){}}
+function save(correct){let s=JSON.parse(localStorage.getItem('questStats')||'{}');s.xp=(s.xp||0)+(correct?10:0);s.done=(s.done||0)+1;let today=new Date().toDateString();if(s.last!==today){let y=new Date();y.setDate(y.getDate()-1);s.streak=s.last===y.toDateString()?(s.streak||0)+1:1;s.last=today}localStorage.setItem('questStats',JSON.stringify(s));load()}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(m){mode=m;let count=m==='exam'?20:m==='daily'?10:m==='speed'?bank.length:bank.length;session=shuffle(bank).slice(0,Math.min(count,bank.length));idx=0;score=0;$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');$('modeName').textContent={daily:'🎯 DAILY 10',practice:'📚 PRACTICE',speed:'⏱️ SPEED RUN',exam:'🧠 EXAM CHALLENGE'}[m];if(tick)clearInterval(tick);seconds=60;if(m==='speed'){tick=setInterval(()=>{seconds--;$('timer').textContent='⏱️ '+seconds+'s';if(seconds<=0){clearInterval(tick);finish()}},1000)}show()}
+function show(){answered=false;let q=session[idx];$('qchapter').textContent=q.chapter;$('qtext').textContent=q.q;$('timer').textContent=mode==='speed'?`⏱️ ${seconds}s`:`Question ${idx+1}/${session.length}`;$('qbar').style.width=(idx/session.length*100)+'%';$('feedback').className='hidden feedback';$('next').disabled=true;$('next').textContent=idx===session.length-1?'Finish mission 🏁':'Next question →';$('answers').innerHTML='';q.options.forEach((op,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+op;b.onclick=()=>choose(i,b);$('answers').appendChild(b)})}
+function choose(i,btn){if(answered)return;answered=true;let q=session[idx],ok=i===q.answer; if(ok)score++;save(ok);[...$('answers').children].forEach((b,n)=>{b.disabled=true;if(n===q.answer)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});$('feedback').className='feedback '+(ok?'good':'bad');$('feedback').innerHTML=(ok?'✅ Correct! +10 XP':'❌ Not quite. Correct answer: '+q.options[q.answer])+`<br><span class="small">${q.explain||''}</span>`;$('next').disabled=false}
+function advance(){if(!answered)return;if(idx<session.length-1){idx++;show()}else finish()}
+function finish(){if(tick)clearInterval(tick);$('quiz').classList.add('hidden');$('result').classList.remove('hidden');$('score').textContent=score+'/'+session.length;$('resultTitle').textContent=score===session.length?'Perfect run! 🏆':score>=session.length*.7?'Great job, keep climbing! ⚡':'Good attempt — train and retry!';$('resultText').textContent=`You earned ${score*10} XP in this mission. Review the explanations and try again.`;load()}
+function quit(){if(tick)clearInterval(tick);goHome()}function goHome(){$('quiz').classList.add('hidden');$('result').classList.add('hidden');$('home').classList.remove('hidden');load()}
+function importBank(){try{let arr=JSON.parse($('bank').value);if(!Array.isArray(arr)||!arr.length)throw Error('Please enter a JSON array.');arr.forEach((q,i)=>{if(!q.chapter||!q.q||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)throw Error('Question '+(i+1)+' has missing/invalid fields.')});bank.push(...arr);$('importMsg').textContent='Added '+arr.length+' questions. Total question bank: '+bank.length+'.';$('bank').value=''}catch(e){$('importMsg').textContent='Could not add questions: '+e.message}}
+load();
+</script>
+</body></html>
